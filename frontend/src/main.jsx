@@ -8,7 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import Chatbox from "./components/chatBox";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import ForgotPassword from "./pages/forgetPassword";
+import ForgotPassword from "./pages/ForgetPassword";
 import ResetPassword from "./pages/ResetPassword";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

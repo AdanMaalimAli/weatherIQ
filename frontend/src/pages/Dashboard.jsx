@@ -6,7 +6,6 @@ import {
   ThermometerSun,
   MessageSquare,
   LogOut,
-  Calendar,
   Sprout,
   ChevronDown,
   ChevronUp,
@@ -49,7 +48,7 @@ const Dashboard = () => {
         };
         setWeather(weatherData);
         setAdvice(
-          "Based on current weather conditions, it's a good time to irrigate moderately — humidity is stable, and temperatures are ideal for most crops."
+          "Based on current weather conditions, it’s a good time to irrigate moderately — humidity is stable, and temperatures are ideal for most crops."
         );
         setLatestAnswer(
           "Rainfall in Garissa is expected to increase slightly over the next few days. Farmers are advised to prepare for light showers that could benefit early planting."
@@ -60,14 +59,13 @@ const Dashboard = () => {
         setLoading(false);
       }
     };
-
     fetchData();
   }, []);
 
   if (loading)
     return (
-      <div className="flex flex-col justify-center items-center h-screen bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-100">
-        <Cloud className="w-16 h-16 text-blue-600 animate-pulse mb-4" />
+      <div className="flex flex-col justify-center items-center h-screen bg-gradient-to-br from-emerald-50 via-emerald-100 to-emerald-200">
+        <Cloud className="w-16 h-16 text-emerald-700 animate-pulse mb-4" />
         <p className="text-gray-700 text-lg font-medium">
           Fetching latest weather data...
         </p>
@@ -75,32 +73,34 @@ const Dashboard = () => {
     );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-100">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-emerald-100 to-emerald-200 text-gray-800">
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-sm z-50">
+      <nav className="fixed top-0 left-0 right-0 bg-white/60 backdrop-blur-md border-b border-gray-200 shadow-sm z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-3">
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-2 rounded-lg">
+            <div className="bg-emerald-900 p-2 rounded-lg">
               <Cloud className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-gray-900">SmartClimate</h1>
+              <h1 className="text-xl font-bold text-emerald-900">
+                SmartClimate
+              </h1>
               <p className="text-xs text-gray-500">Dashboard</p>
             </div>
           </div>
           <div className="flex items-center space-x-3">
             <a
               href="/chatbox"
-              className="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-lg transition-all duration-200 font-medium text-sm shadow-md"
+              className="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-900 hover:bg-emerald-800 text-white rounded-lg transition-all duration-200 font-medium text-sm shadow-md"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Chat Assistant</span>
             </a>
             <button
               onClick={() => (window.location.href = "/")}
-              className="inline-flex items-center space-x-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm"
+              className="inline-flex items-center space-x-2 px-4 py-2 bg-white/70 hover:bg-white text-gray-800 border border-gray-200 rounded-lg transition-colors duration-200 font-medium text-sm shadow-sm"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 text-emerald-800" />
               <span>Logout</span>
             </button>
           </div>
@@ -112,7 +112,7 @@ const Dashboard = () => {
         <div className="max-w-7xl mx-auto">
           {/* Welcome Section */}
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+            <h2 className="text-3xl font-bold text-emerald-900 mb-2">
               Welcome back 👋
             </h2>
             <p className="text-gray-600">
@@ -123,45 +123,45 @@ const Dashboard = () => {
           {/* Weather Stats */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <WeatherCard
-              icon={<ThermometerSun className="w-6 h-6 text-orange-600" />}
+              icon={<ThermometerSun className="w-6 h-6 text-emerald-800" />}
               title="Temperature"
               value={`${weather.main.temp}°C`}
-              bg="bg-orange-100"
+              bg="bg-emerald-100"
             />
             <WeatherCard
-              icon={<Droplets className="w-6 h-6 text-blue-600" />}
+              icon={<Droplets className="w-6 h-6 text-emerald-800" />}
               title="Humidity"
               value={`${weather.main.humidity}%`}
-              bg="bg-blue-100"
+              bg="bg-emerald-100"
             />
             <WeatherCard
-              icon={<Wind className="w-6 h-6 text-sky-600" />}
+              icon={<Wind className="w-6 h-6 text-emerald-800" />}
               title="Wind Speed"
               value={`${weather.wind.speed} m/s`}
-              bg="bg-sky-100"
+              bg="bg-emerald-100"
             />
             <WeatherCard
-              icon={<Cloud className="w-6 h-6 text-indigo-600" />}
+              icon={<Cloud className="w-6 h-6 text-emerald-800" />}
               title="Condition"
               value={weather.weather[0].description}
-              bg="bg-indigo-100"
+              bg="bg-emerald-100"
             />
           </div>
 
           {/* Weather Details & Advice */}
           <div className="grid lg:grid-cols-3 gap-6 mb-8">
-            {/* Weather */}
+            {/* Weather Details */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+              className="lg:col-span-2 bg-white/80 backdrop-blur-md rounded-xl shadow-sm border border-gray-200 p-6"
             >
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-emerald-900">
                   Current Weather
                 </h3>
-                <Cloud className="w-6 h-6 text-blue-600" />
+                <Cloud className="w-6 h-6 text-emerald-800" />
               </div>
 
               <div className="space-y-4 text-gray-700">
@@ -182,18 +182,18 @@ const Dashboard = () => {
                 </p>
               </div>
 
-              <div className="mt-6 p-5 bg-green-50 rounded-lg border border-green-100 shadow-sm">
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                  Latest Answer
+              <div className="mt-6 p-5 bg-emerald-50 rounded-lg border border-emerald-100 shadow-sm">
+                <h4 className="text-lg font-semibold text-emerald-900 mb-2">
+                  Latest Climate Insight
                 </h4>
                 <p className="text-gray-700 leading-relaxed">{latestAnswer}</p>
               </div>
             </motion.div>
 
             {/* AI Advice */}
-            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl shadow-sm border border-green-100 p-6">
+            <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl shadow-sm border border-green-100 p-6">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="bg-green-600 p-3 rounded-lg">
+                <div className="bg-emerald-900 p-3 rounded-lg">
                   <Sprout className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -209,19 +209,19 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* ✅ Professional FAQ Section */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          {/* FAQ Section */}
+          <div className="bg-white/80 backdrop-blur-md rounded-xl shadow-sm border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-emerald-900">
                   Common Climate Questions
                 </h3>
                 <p className="text-sm text-gray-500">
                   Frequently asked by farmers & community members
                 </p>
               </div>
-              <div className="bg-purple-50 p-3 rounded-lg">
-                <MessageSquare className="w-6 h-6 text-purple-600" />
+              <div className="bg-emerald-100 p-3 rounded-lg">
+                <MessageSquare className="w-6 h-6 text-emerald-800" />
               </div>
             </div>
 
@@ -236,9 +236,9 @@ const Dashboard = () => {
                       {faq.question}
                     </span>
                     {openIndex === i ? (
-                      <ChevronUp className="w-5 h-5 text-gray-500" />
+                      <ChevronUp className="w-5 h-5 text-emerald-800" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-gray-500" />
+                      <ChevronDown className="w-5 h-5 text-emerald-800" />
                     )}
                   </button>
                   <div
@@ -246,7 +246,7 @@ const Dashboard = () => {
                       openIndex === i ? "max-h-40 mt-3" : "max-h-0"
                     }`}
                   >
-                    <p className="text-gray-600 bg-green-100 p-2 text-sm leading-relaxed">
+                    <p className="text-gray-700 bg-emerald-50 p-3 rounded text-sm leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
@@ -258,13 +258,13 @@ const Dashboard = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 bg-white py-6">
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-gray-600 text-sm">
-            © {new Date().getFullYear()} SmartClimate. Powered by OpenWeather +
-            HuggingFace
-          </p>
-        </div>
+      <footer className="mt-auto bg-emerald-900 text-white py-8 text-center">
+        <p className="text-base font-semibold">
+          © {new Date().getFullYear()} SmartClimate | Built with ❤️ in Kenya
+        </p>
+        <p className="text-white/80 mt-2">
+          Powered by data, driven by community 🌍
+        </p>
       </footer>
     </div>
   );
@@ -275,7 +275,7 @@ const WeatherCard = ({ icon, title, value, bg }) => (
     initial={{ opacity: 0, y: 30 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.6 }}
-    className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow"
+    className="bg-white/80 backdrop-blur-md rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
   >
     <div className={`${bg} p-3 rounded-lg mb-3`}>{icon}</div>
     <p className="text-gray-600 text-sm mb-1">{title}</p>
